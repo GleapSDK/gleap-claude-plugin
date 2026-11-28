@@ -57,10 +57,11 @@ Sign-in: the plugin bundles the Gleap MCP server as `gleap`. If Codex doesn't pr
 |---|---|
 | `fix-ticket` | Fixes a ticket or builds a feature request as a tracked Gleap coding session that owns the ticket until the customer says it is solved: reports in, saves the session file, works by the Gleap workflow that ships inside the skill, keeps a plan, shares screenshots, opens the PR, asks you before anything goes to the customer, and ends each turn with `wrap_up`. |
 | `answer-ticket` | Investigates a ticket in the code and data, shows you the answer and sends it when you say yes, as a tracked session that owns the ticket until it is solved. No code changes, no PR. |
+| `solve-ticket` | Takes the whole ticket until it is solved and talks to the customer itself, as your workspace's reply rule says (send directly, or show you each message first): investigates, then answers, fixes a bug with a PR, puts a wish on the roadmap, or asks your team one question. Hands the ticket to your team when it gets stuck or the customer asks for a person. |
 | `triage-inbox` | Ranks the open queue by what costs most if it waits, clusters tickets sharing a root cause, and proposes owners and priorities. |
 | `draft-support-reply` | Reads the full thread and the customer's history, grounds the answer in your help center, and drafts a reply in the customer's language. |
 
-In Claude Code they run as `/gleap:fix-ticket 1234` (or `/gleap-us:…`), or Claude picks them up when you ask it to fix or answer a Gleap ticket. In Codex, ask for it ("fix Gleap ticket #1234") or pick the skill.
+In Claude Code they run as `/gleap:fix-ticket 1234` (or `/gleap-us:…`), or Claude picks them up when you ask it to fix, answer or solve a Gleap ticket. In Codex, ask for it ("fix Gleap ticket #1234") or pick the skill.
 
 **Hooks.** The hooks run `scripts/gleap-hook.mjs` (Node 18 or later, no dependencies):
 
@@ -77,7 +78,7 @@ Gleap uses the plan for the live checklist on the session, and the last message 
 
 ## What the hooks send, and when
 
-The hooks do nothing unless the folder you work in has a `.gleap/session.json`. The agent writes that file only for a session started from Gleap: the `report_progress` results hand it a session id, a short-lived token (48 hours, scoped to that one session's plan and wrap-up) and the API address, and the `fix-ticket` / `answer-ticket` skills and the Gleap workflows tell it to save them there and add `.gleap/` to `.git/info/exclude`.
+The hooks do nothing unless the folder you work in has a `.gleap/session.json`. The agent writes that file only for a session started from Gleap: the `report_progress` results hand it a session id, a short-lived token (48 hours, scoped to that one session's plan and wrap-up) and the API address, and the `fix-ticket` / `answer-ticket` / `solve-ticket` skills and the Gleap workflows tell it to save them there and add `.gleap/` to `.git/info/exclude`.
 
 With the file present, and only then:
 
