@@ -140,7 +140,7 @@ Gleap's privacy policy is at **https://www.gleap.ai/legal/privacy-policy**.
 
 ## Development
 
-`plugins/gleap-us/` is generated from the repository root: edit the root files, then run `node dev/sync-us-plugin.mjs` (`--check` fails when the copy is stale). Claude Code reads `.mcp.json` (with the session `headersHelper`), Codex `.codex-mcp.json` (the same server without it: Codex runs header helpers in the session's folder with a cleared environment, so it can't reach the plugin's script). `node --test dev/hook-smoke.test.mjs` runs the hook script against a local HTTP server. `claude plugin validate .` checks the Claude Code manifests.
+`skills/` is generated from the Gleap Server repository's `skills/` folder, the one source of Gleap's skills (Gleap's own agents and the Gleap MCP's `list_skills` / `get_skill` read the same folder): change a skill there, then run `node dev/sync-skills.mjs --server=/path/to/Server` (`--check` fails when `skills/` is stale; without `--server` it reads the sibling checkout `../Server`). `plugins/gleap-us/` is generated from the repository root: edit the root files, then run `node dev/sync-us-plugin.mjs` (`--check` fails when the copy is stale). Claude Code reads `.mcp.json` (with the session `headersHelper`), Codex `.codex-mcp.json` (the same server without it: Codex runs header helpers in the session's folder with a cleared environment, so it can't reach the plugin's script). `node --test dev/hook-smoke.test.mjs` runs the hook script against a local HTTP server. `claude plugin validate .` checks the Claude Code manifests.
 
 ## Support
 
