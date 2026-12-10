@@ -74,7 +74,7 @@ const build = (out) => {
     join(out, "README.md"),
     `# Gleap (US)
 
-The Gleap plugin for workspaces hosted in Gleap's US region. It connects Claude Code and Codex to the US Gleap MCP server (${US_MCP_URL}) and adds the same skills and hooks as \`gleap\`: fix or answer a ticket as a tracked Gleap coding session (plan, screenshots and wrap-up show up in Gleap), draft a support reply, and triage the inbox.
+The Gleap plugin for workspaces hosted in Gleap's US region. It connects Claude Code and Codex to the US Gleap MCP server (${US_MCP_URL}) and adds the same skills and hooks as \`gleap\`: fix, answer or solve a ticket as a tracked Gleap coding session (plan, screenshots and wrap-up show up in Gleap), draft a support reply, and triage the inbox.
 
 ## Install
 
