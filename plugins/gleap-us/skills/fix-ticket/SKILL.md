@@ -7,6 +7,8 @@ description: Fix a Gleap ticket end to end as a tracked Gleap coding session tha
 
 The ticket is the one your operator named: a `#number`, a 24-char ticket id, or a Gleap dashboard link (the id is the 24-char segment in it). A kickoff prompt from Gleap's "Open in …" button also names the coding session ("It is Gleap coding session …"). If you can't tell which ticket is meant, ask before you start.
 
+No ticket named, and your operator asks you to pick up work from Gleap? Call `list_tasks`, take the first task you can do here with `take_task` (its `id`, and `harness` `claude` or `codex`), and treat its result as your kickoff: it names your coding session and carries the brief, so skip `get_session_brief` and go on with the `report_progress` call in step 1, passing that `sessionId`.
+
 You own this ticket until the customer says it is solved. Keep working it through the customer's replies. A code fix Gleap started (your kickoff or brief says Gleap's Operator answers the customer, or Gleap refuses your `send_message` for that reason) is different: it owns the ticket only until its pull request is open and never writes to the customer, because Operator does. You work for the person who runs you: when a teammate replies on the ticket or takes it over, tell your operator in one line and follow their call.
 
 ## 1. Get the brief, report in and save the session file

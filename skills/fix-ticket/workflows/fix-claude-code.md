@@ -70,6 +70,7 @@ Your operator follows this session in Gleap, not in your terminal. Keep it reada
 - Branch `gleap/<ticket-number>-<short-slug>` off the repository's default branch (unless your operator says otherwise). PR title: `<concise summary> (Gleap #<ticket-number>)`. Link the ticket in the PR description.
 - When the PR is up: `report_progress` with status `completed`, the `prUrl`, and the customer messages from step 6 (`customerUpdateMessage` and `customerShipMessage`). Registering the PR hands the fix messages to Gleap: it sends the update message right away and the live message once the fix is live. Gleap moves the ticket to Done when the PR merges to production, unless the project switched that off (then it waits for the customer to confirm, or for 24 hours without a reply); a customer reply reopens it. You don't close it unless your operator tells you to.
 - The merge signal comes from the repository's Gleap connection — if this repository is not connected to Gleap, tell your operator the merge won't be detected automatically.
+- **Work you find on the way.** A second bug or a needed change that is not this ticket's fix: don't do it in this branch. File it with `make_task` (`kind` `fix`, `build` or `analysis`, a short `title`, a `brief` with what, where in the code and what done looks like, and this ticket's `ticketId` when it belongs here) and go on. A person approves it in Gleap before any agent runs it.
 
 ## 6. Customer messages
 
