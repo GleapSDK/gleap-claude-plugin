@@ -141,7 +141,7 @@ Gleap's privacy policy is at **https://www.gleap.ai/legal/privacy-policy**.
 
 ## Development
 
-`plugins/gleap-us/` is generated from the repository root: edit the root files, then run `node dev/sync-us-plugin.mjs` (`--check` fails when the copy is stale). Claude Code reads `.mcp.json` (with the session `headersHelper`), Codex `.codex-mcp.json` (the same server without it: Codex runs header helpers in the session's folder with a cleared environment, so it can't reach the plugin's script). `node --test dev/hook-smoke.test.mjs` runs the hook script against a local HTTP server. `claude plugin validate .` checks the Claude Code manifests.
+`plugins/gleap-us/` (US region) and `plugins/directory/` (the copy the Claude plugin directory lists: Claude Code only, and a `headersHelper` without `--project`, because the directory refuses any command variable but `${CLAUDE_PLUGIN_ROOT}`) are generated from the repository root: edit the root files, then run `node dev/sync-us-plugin.mjs` (`--check` fails when a copy is stale). Claude Code reads `.mcp.json` (with the session `headersHelper`), Codex `.codex-mcp.json` (the same server without it: Codex runs header helpers in the session's folder with a cleared environment, so it can't reach the plugin's script). `node --test dev/hook-smoke.test.mjs` runs the hook script against a local HTTP server. `claude plugin validate .` checks the Claude Code manifests.
 
 ## Support
 

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gleap": {
+      "type": "http",
+      "url": "https://mcp.gleap.ai/mcp",
+      "headersHelper": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/gleap-hook.mjs\" mcp-headers --region eu"
+    }
+  }
+}
