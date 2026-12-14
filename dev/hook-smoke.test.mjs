@@ -374,6 +374,8 @@ describe("gleap-hook", () => {
       { tool_name: "mcp__plugin_gleap-us_gleap__update_ticket", tool_input: { ticketId: "abc" }, tool_response: [{ type: "text", text: STOP }] },
       { tool_name: "mcp__plugin_gleap-ai_gleap__update_ticket", tool_input: { ticketId: "abc" }, tool_response: [{ type: "text", text: STOP }] },
       { tool_name: "mcp__plugin_gleap-ai-us_gleap__send_message", tool_input: {}, tool_response: [{ type: "text", text: STOP }] },
+      { tool_name: "mcp__plugin_gleapagent_gleap__update_ticket", tool_input: { ticketId: "abc" }, tool_response: [{ type: "text", text: STOP }] },
+      { tool_name: "mcp__plugin_gleapagent-us_gleap__send_message", tool_input: {}, tool_response: [{ type: "text", text: STOP }] },
       { tool_name: "mcp__gleap__send_message", tool_input: {}, tool_response: STOP },
     ]) {
       const stopped = makeRepo({});

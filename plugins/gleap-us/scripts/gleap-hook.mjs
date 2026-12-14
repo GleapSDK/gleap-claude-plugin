@@ -42,10 +42,10 @@ export const GLEAP_STOP_PATTERN = /^\s*STOP: (this ticket is no longer yours in 
 /**
  * The Gleap MCP server's tool names: `mcp__gleap__…` / `mcp__gleap-us__…`
  * (added with `claude mcp add`) and this plugin's own server
- * (`mcp__plugin_gleap-ai_gleap__…`, `mcp__plugin_gleap-ai-us_gleap__…`, and the
- * older `mcp__plugin_gleap_gleap__…` / `mcp__plugin_gleap-us_gleap__…`).
+ * (`mcp__plugin_gleapagent_gleap__…`, `mcp__plugin_gleapagent-us_gleap__…`, and the
+ * older `mcp__plugin_gleap_gleap__…`, `mcp__plugin_gleap-ai_gleap__…` and their -us forms).
  */
-const GLEAP_MCP_TOOL = /^mcp__(plugin_gleap(-ai)?(-us)?_)?gleap(-us)?__./i;
+const GLEAP_MCP_TOOL = /^mcp__(plugin_gleap(-ai|agent)?(-us)?_)?gleap(-us)?__./i;
 const REQUEST_TIMEOUT_MS = 2000;
 const HARD_EXIT_MS = 3500;
 const MAX_STDIN_BYTES = 2_000_000;
