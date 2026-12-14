@@ -4,10 +4,10 @@ Work your [Gleap](https://www.gleap.ai) support queue from your coding agent: tr
 
 This repository is a plugin marketplace named `gleap` with two plugins. Install the one that matches where your Gleap workspace is hosted, not both:
 
-| Plugin | Region | MCP server |
-|---|---|---|
-| `gleap` | EU | `https://mcp.gleap.ai/mcp` |
-| `gleap-us` | US | `https://mcp.us.gleap.ai/mcp` |
+| Plugin in Claude Code | Plugin in Codex | Region | MCP server |
+|---|---|---|---|
+| `gleap-ai` | `gleap` | EU | `https://mcp.gleap.ai/mcp` |
+| `gleap-ai-us` | `gleap-us` | US | `https://mcp.us.gleap.ai/mcp` |
 
 Both have the same skills and hooks.
 
@@ -17,20 +17,22 @@ From your shell:
 
 ```
 claude plugin marketplace add GleapSDK/gleap-claude-plugin
-claude plugin install gleap@gleap
+claude plugin install gleap-ai@gleap
 ```
 
-US workspaces install `gleap-us@gleap` instead. Inside a session, `/plugin marketplace add GleapSDK/gleap-claude-plugin` followed by `/plugin install gleap@gleap` does the same, and on Claude Code 2.1.275 or later one line is enough:
+US workspaces install `gleap-ai-us@gleap` instead. Inside a session, `/plugin marketplace add GleapSDK/gleap-claude-plugin` followed by `/plugin install gleap-ai@gleap` does the same, and on Claude Code 2.1.275 or later one line is enough:
 
 ```
-/plugin install gleap --marketplace GleapSDK/gleap-claude-plugin
+/plugin install gleap-ai --marketplace GleapSDK/gleap-claude-plugin
 ```
 
 Start a new session (or run `/reload-plugins`), then open `/mcp`, select the plugin's `gleap` server and choose **Authenticate**. Your browser opens for the OAuth sign-in: sign in and pick the Gleap project. No API key.
 
 Already added the Gleap MCP server yourself with `claude mcp add`? If the tools show up twice, remove your own copy with `claude mcp remove gleap --scope user`.
 
-Updates: third-party marketplaces don't auto-update by default. Turn it on under `/plugin` → **Marketplaces** → `gleap` → **Enable auto-update**, or run `claude plugin update gleap@gleap`.
+Updates: third-party marketplaces don't auto-update by default. Turn it on under `/plugin` → **Marketplaces** → `gleap` → **Enable auto-update**, or run `claude plugin update gleap-ai@gleap`.
+
+Installed the plugin before 1.3.3, when it was called `gleap` in Claude Code? Switch once: `claude plugin uninstall gleap@gleap`, `claude plugin marketplace update gleap`, then `claude plugin install gleap-ai@gleap` (US: `gleap-us@gleap` and `gleap-ai-us@gleap`).
 
 ## Install in Codex
 
@@ -60,7 +62,7 @@ Sign-in: the plugin bundles the Gleap MCP server as `gleap`. If Codex doesn't pr
 | `triage-inbox` | Ranks the open queue by what costs most if it waits, clusters tickets sharing a root cause, and proposes owners and priorities. |
 | `draft-support-reply` | Reads the full thread and the customer's history, grounds the answer in your help center, and drafts a reply in the customer's language. |
 
-In Claude Code they run as `/gleap:fix-ticket 1234` (or `/gleap-us:…`), or Claude picks them up when you ask it to fix or answer a Gleap ticket. In Codex, ask for it ("fix Gleap ticket #1234") or pick the skill.
+In Claude Code they run as `/gleap-ai:fix-ticket 1234` (or `/gleap-ai-us:…`), or Claude picks them up when you ask it to fix or answer a Gleap ticket. In Codex, ask for it ("fix Gleap ticket #1234") or pick the skill.
 
 **Hooks.** The hooks run `scripts/gleap-hook.mjs` (Node 18 or later, no dependencies):
 
@@ -96,11 +98,11 @@ For local development against a Gleap server on `localhost`, set `GLEAP_HOOK_ALL
 Claude Code:
 
 ```
-claude plugin uninstall gleap@gleap
+claude plugin uninstall gleap-ai@gleap
 claude plugin marketplace remove gleap
 ```
 
-Removing the marketplace also uninstalls its plugins. To keep the plugin but switch it off, `claude plugin disable gleap@gleap`.
+Removing the marketplace also uninstalls its plugins. To keep the plugin but switch it off, `claude plugin disable gleap-ai@gleap`.
 
 Codex:
 
@@ -109,7 +111,7 @@ codex plugin remove gleap@gleap
 codex plugin marketplace remove gleap
 ```
 
-Use `gleap-us@gleap` for the US plugin. Any `.gleap/` folders the agent wrote stay in your repositories until you delete them; they are excluded from git.
+For the US plugin use `gleap-ai-us@gleap` in Claude Code and `gleap-us@gleap` in Codex. Any `.gleap/` folders the agent wrote stay in your repositories until you delete them; they are excluded from git.
 
 ## Examples
 

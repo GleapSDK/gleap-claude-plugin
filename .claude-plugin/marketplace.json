@@ -8,16 +8,16 @@
   },
   "plugins": [
     {
-      "name": "gleap",
+      "name": "gleap-ai",
       "source": "./",
       "description": "Gleap for workspaces hosted in the EU (MCP https://mcp.gleap.ai/mcp).",
       "category": "productivity",
       "tags": ["support", "tickets", "bug-fixing"]
     },
     {
-      "name": "gleap-us",
+      "name": "gleap-ai-us",
       "source": "./plugins/gleap-us",
-      "description": "Gleap for workspaces hosted in the US (MCP https://mcp.us.gleap.ai/mcp). Install this OR gleap, not both.",
+      "description": "Gleap for workspaces hosted in the US (MCP https://mcp.us.gleap.ai/mcp). Install this OR gleap-ai, not both.",
       "category": "productivity",
       "tags": ["support", "tickets", "bug-fixing"]
     }
