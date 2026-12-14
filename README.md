@@ -55,9 +55,9 @@ Sign-in: the plugin bundles the Gleap MCP server as `gleap`. If Codex doesn't pr
 
 | Skill | What it does |
 |---|---|
-| `fix-ticket` | Fixes a ticket or builds a feature request as a tracked Gleap coding session that owns the ticket until the customer says it is solved: reports in, saves the session file, works by the Gleap workflow that ships inside the skill, keeps a plan, shares screenshots, opens the PR, asks you before anything goes to the customer, and ends each turn with `wrap_up`. |
-| `answer-ticket` | Investigates a ticket in the code and data, shows you the answer and sends it when you say yes, as a tracked session that owns the ticket until it is solved. No code changes, no PR. |
-| `solve-ticket` | Takes the whole ticket until it is solved and talks to the customer itself, as your workspace's reply rule says (send directly, or show you each message first): investigates, then answers, fixes a bug with a PR, puts a wish on the roadmap, or asks your team one question. Hands the ticket to your team when it gets stuck or the customer asks for a person. |
+| `fix-ticket` | Fixes a ticket or builds a feature request as a tracked Gleap coding session that owns the ticket until the customer says it is solved: reports in, saves the session file, works by the Gleap workflow that ships inside the skill, keeps a plan, shares screenshots, opens the PR, reports what the customer should hear (Gleap's Operator writes to them), and ends each turn with `wrap_up`. |
+| `answer-ticket` | Investigates a ticket in the code and data and reports the answer, which Gleap's Operator writes to the customer, as a tracked session that owns the ticket until it is solved. No code changes, no PR. |
+| `solve-ticket` | Takes the whole ticket until it is solved, while Gleap's Operator writes to the customer from what it reports: investigates, then answers, fixes a bug with a PR, puts a wish on the roadmap, or asks your team one question. Hands the ticket to your team when it gets stuck or the customer asks for a person. |
 | `triage-inbox` | Ranks the open queue by what costs most if it waits, clusters tickets sharing a root cause, and proposes owners and priorities. |
 | `draft-support-reply` | Reads the full thread and the customer's history, grounds the answer in your help center, and drafts a reply in the customer's language. |
 
