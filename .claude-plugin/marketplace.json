@@ -8,16 +8,44 @@
   },
   "plugins": [
     {
-      "name": "gleap",
+      "name": "gleapagent",
       "source": "./",
       "description": "Gleap for workspaces hosted in the EU (MCP https://mcp.gleap.ai/mcp).",
       "category": "productivity",
       "tags": ["support", "tickets", "bug-fixing"]
     },
     {
+      "name": "gleapagent-us",
+      "source": "./plugins/gleap-us",
+      "description": "Gleap for workspaces hosted in the US (MCP https://mcp.us.gleap.ai/mcp). Install this OR gleapagent, not both.",
+      "category": "productivity",
+      "tags": ["support", "tickets", "bug-fixing"]
+    },
+    {
+      "name": "gleap",
+      "source": "./",
+      "description": "Old name of gleapagent, kept so installs from before 1.3.4 keep loading and updating. New installs: gleapagent.",
+      "category": "productivity",
+      "tags": ["support", "tickets", "bug-fixing"]
+    },
+    {
+      "name": "gleap-ai",
+      "source": "./",
+      "description": "Old name of gleapagent, kept so installs from before 1.3.4 keep loading and updating. New installs: gleapagent.",
+      "category": "productivity",
+      "tags": ["support", "tickets", "bug-fixing"]
+    },
+    {
       "name": "gleap-us",
       "source": "./plugins/gleap-us",
-      "description": "Gleap for workspaces hosted in the US (MCP https://mcp.us.gleap.ai/mcp). Install this OR gleap, not both.",
+      "description": "Old name of gleapagent-us, kept so installs from before 1.3.4 keep loading and updating. New installs: gleapagent-us.",
+      "category": "productivity",
+      "tags": ["support", "tickets", "bug-fixing"]
+    },
+    {
+      "name": "gleap-ai-us",
+      "source": "./plugins/gleap-us",
+      "description": "Old name of gleapagent-us, kept so installs from before 1.3.4 keep loading and updating. New installs: gleapagent-us.",
       "category": "productivity",
       "tags": ["support", "tickets", "bug-fixing"]
     }

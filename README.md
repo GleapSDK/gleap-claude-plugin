@@ -4,10 +4,10 @@ Work your [Gleap](https://www.gleap.ai) support queue from your coding agent: tr
 
 This repository is a plugin marketplace named `gleap` with two plugins. Install the one that matches where your Gleap workspace is hosted, not both:
 
-| Plugin | Region | MCP server |
-|---|---|---|
-| `gleap` | EU | `https://mcp.gleap.ai/mcp` |
-| `gleap-us` | US | `https://mcp.us.gleap.ai/mcp` |
+| Plugin in Claude Code | Plugin in Codex | Region | MCP server |
+|---|---|---|---|
+| `gleapagent` | `gleap` | EU | `https://mcp.gleap.ai/mcp` |
+| `gleapagent-us` | `gleap-us` | US | `https://mcp.us.gleap.ai/mcp` |
 
 Both have the same skills and hooks.
 
@@ -17,20 +17,22 @@ From your shell:
 
 ```
 claude plugin marketplace add GleapSDK/gleap-claude-plugin
-claude plugin install gleap@gleap
+claude plugin install gleapagent@gleap
 ```
 
-US workspaces install `gleap-us@gleap` instead. Inside a session, `/plugin marketplace add GleapSDK/gleap-claude-plugin` followed by `/plugin install gleap@gleap` does the same, and on Claude Code 2.1.275 or later one line is enough:
+US workspaces install `gleapagent-us@gleap` instead. Inside a session, `/plugin marketplace add GleapSDK/gleap-claude-plugin` followed by `/plugin install gleapagent@gleap` does the same, and on Claude Code 2.1.275 or later one line is enough:
 
 ```
-/plugin install gleap --marketplace GleapSDK/gleap-claude-plugin
+/plugin install gleapagent --marketplace GleapSDK/gleap-claude-plugin
 ```
 
 Start a new session (or run `/reload-plugins`), then open `/mcp`, select the plugin's `gleap` server and choose **Authenticate**. Your browser opens for the OAuth sign-in: sign in and pick the Gleap project. No API key.
 
 Already added the Gleap MCP server yourself with `claude mcp add`? If the tools show up twice, remove your own copy with `claude mcp remove gleap --scope user`.
 
-Updates: third-party marketplaces don't auto-update by default. Turn it on under `/plugin` → **Marketplaces** → `gleap` → **Enable auto-update**, or run `claude plugin update gleap@gleap`.
+Updates: third-party marketplaces don't auto-update by default. Turn it on under `/plugin` → **Marketplaces** → `gleap` → **Enable auto-update**, or run `claude plugin update gleapagent@gleap`.
+
+Installed the plugin before 1.3.4, when it was called `gleap` (or `gleap-ai` in 1.3.3) in Claude Code? Switch once: `claude plugin uninstall gleap@gleap` (or `gleap-ai@gleap`), `claude plugin marketplace update gleap`, then `claude plugin install gleapagent@gleap`. US: uninstall `gleap-us@gleap` (or `gleap-ai-us@gleap`), install `gleapagent-us@gleap`.
 
 ## Install in Codex
 
@@ -61,7 +63,7 @@ Sign-in: the plugin bundles the Gleap MCP server as `gleap`. If Codex doesn't pr
 | `triage-inbox` | Ranks the open queue by what costs most if it waits, clusters tickets sharing a root cause, and proposes owners and priorities. |
 | `draft-support-reply` | Reads the full thread and the customer's history, grounds the answer in your help center, and drafts a reply in the customer's language. |
 
-In Claude Code they run as `/gleap:fix-ticket 1234` (or `/gleap-us:…`), or Claude picks them up when you ask it to fix, answer or solve a Gleap ticket. In Codex, ask for it ("fix Gleap ticket #1234") or pick the skill.
+In Claude Code they run as `/gleapagent:fix-ticket 1234` (or `/gleapagent-us:…`), or Claude picks them up when you ask it to fix, answer or solve a Gleap ticket. In Codex, ask for it ("fix Gleap ticket #1234") or pick the skill.
 
 **Hooks.** The hooks run `scripts/gleap-hook.mjs` (Node 18 or later, no dependencies):
 
@@ -97,11 +99,11 @@ For local development against a Gleap server on `localhost`, set `GLEAP_HOOK_ALL
 Claude Code:
 
 ```
-claude plugin uninstall gleap@gleap
+claude plugin uninstall gleapagent@gleap
 claude plugin marketplace remove gleap
 ```
 
-Removing the marketplace also uninstalls its plugins. To keep the plugin but switch it off, `claude plugin disable gleap@gleap`.
+Removing the marketplace also uninstalls its plugins. To keep the plugin but switch it off, `claude plugin disable gleapagent@gleap`.
 
 Codex:
 
@@ -110,7 +112,7 @@ codex plugin remove gleap@gleap
 codex plugin marketplace remove gleap
 ```
 
-Use `gleap-us@gleap` for the US plugin. Any `.gleap/` folders the agent wrote stay in your repositories until you delete them; they are excluded from git.
+For the US plugin use `gleapagent-us@gleap` in Claude Code and `gleap-us@gleap` in Codex. Any `.gleap/` folders the agent wrote stay in your repositories until you delete them; they are excluded from git.
 
 ## Examples
 
@@ -140,7 +142,7 @@ Gleap's privacy policy is at **https://www.gleap.ai/legal/privacy-policy**.
 
 ## Development
 
-`skills/` is generated from the Gleap Server repository's `skills/` folder, the one source of Gleap's skills (Gleap's own agents and the Gleap MCP's `list_skills` / `get_skill` read the same folder): change a skill there, then run `node dev/sync-skills.mjs --server=/path/to/Server` (`--check` fails when `skills/` is stale; without `--server` it reads the sibling checkout `../Server`). `plugins/gleap-us/` is generated from the repository root: edit the root files, then run `node dev/sync-us-plugin.mjs` (`--check` fails when the copy is stale). Claude Code reads `.mcp.json` (with the session `headersHelper`), Codex `.codex-mcp.json` (the same server without it: Codex runs header helpers in the session's folder with a cleared environment, so it can't reach the plugin's script). `node --test dev/hook-smoke.test.mjs` runs the hook script against a local HTTP server. `claude plugin validate .` checks the Claude Code manifests.
+`skills/` is generated from the Gleap Server repository's `skills/` folder, the one source of Gleap's skills (Gleap's own agents and the Gleap MCP's `list_skills` / `get_skill` read the same folder): change a skill there, then run `node dev/sync-skills.mjs --server=/path/to/Server` (`--check` fails when `skills/` is stale; without `--server` it reads the sibling checkout `../Server`). `plugins/gleap-us/` (US region) and `plugins/directory/` (the copy the Claude plugin directory lists: Claude Code only, the `triage-inbox` and `draft-support-reply` skills and the MCP server, without hooks, scripts or the Kai Code session skills, which the directory's policy does not allow) are generated from the repository root: edit the root files, then run `node dev/sync-us-plugin.mjs` (`--check` fails when a copy is stale). Claude Code reads `.mcp.json` (with the session `headersHelper`), Codex `.codex-mcp.json` (the same server without it: Codex runs header helpers in the session's folder with a cleared environment, so it can't reach the plugin's script). `node --test dev/hook-smoke.test.mjs` runs the hook script against a local HTTP server. `claude plugin validate .` checks the Claude Code manifests.
 
 ## Support
 

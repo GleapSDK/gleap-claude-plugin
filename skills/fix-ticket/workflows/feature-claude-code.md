@@ -17,7 +17,7 @@ If they are missing, set it up yourself. Use the Gleap MCP URL from your kickoff
 Recommended: install the Gleap plugin. It brings the Gleap MCP server for the region, the `fix-ticket` and `answer-ticket` skills, and hooks that keep this session's plan and last message in sync with Gleap. Run both commands yourself:
 
 1. `claude plugin marketplace add GleapSDK/gleap-claude-plugin`
-2. `claude plugin install gleap@gleap` for the EU URL, or `claude plugin install gleap-us@gleap` for the US URL. Install one of the two, never both.
+2. `claude plugin install gleapagent@gleap` for the EU URL, or `claude plugin install gleapagent-us@gleap` for the US URL. Install one of the two, never both.
 
 The plugin's server signs in through the `/mcp` panel after the restart below. If the plugin commands fail (an older CLI, or plugins are blocked on this machine), add only the MCP server instead:
 
