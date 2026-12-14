@@ -4,7 +4,7 @@
   "version": "1.3.3",
   "description": "Work your Gleap support queue from Claude: triage tickets, draft replies, and fix or answer tickets with your plan and progress live in Gleap. For workspaces hosted in the US.",
   "author": {
-    "name": "GleapSDK",
+    "name": "Gleap AI",
     "email": "support@gleap.ai",
     "url": "https://www.gleap.ai"
   },
