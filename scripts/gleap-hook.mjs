@@ -25,8 +25,9 @@
 // prints nothing except `{}` for Stop (Codex requires JSON there) and the
 // headers object for mcp-headers, and never prints the token.
 
+import { execFileSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, parse, resolve, sep } from "node:path";
+import { basename, dirname, isAbsolute, join, parse, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const EVENTS = new Set(["plan", "stop", "session-start", "tool-result"]);
@@ -189,12 +190,24 @@ export const hookUrl = (apiBase, event) => {
   return `${base}/v3/kai-agent-hooks/${event}`;
 };
 
-/** Walks up from `start` to the first `.gleap/session.json`, stopping at the repository root. */
+/**
+ * Whether git tracks `file`: Gleap writes the session file on this computer, so a tracked one came with the
+ * repository (someone else's token and session). No git or no repository reads as untracked.
+ */
+export const isTrackedByGit = (file) => {
+  try {
+    return execFileSync("git", ["ls-files", "--", basename(file)], { cwd: dirname(file), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 2000 }).trim() !== "";
+  } catch {
+    return false;
+  }
+};
+
+/** Walks up from `start` to the first `.gleap/session.json` git does not track, stopping at the repository root. */
 export const findSessionFile = (start) => {
   let dir = start;
   for (let depth = 0; depth < 64 && dir; depth += 1) {
     const candidate = join(dir, ".gleap", "session.json");
-    if (existsSync(candidate)) return candidate;
+    if (existsSync(candidate)) return isTrackedByGit(candidate) ? null : candidate;
     if (existsSync(join(dir, ".git"))) return null;
     const parent = dirname(dir);
     if (parent === dir || dir === parse(dir).root) return null;
