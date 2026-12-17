@@ -8,6 +8,7 @@
     "email": "support@gleap.ai",
     "url": "https://www.gleap.ai"
   },
+  "icon": "./.claude-plugin/icon.png",
   "homepage": "https://www.gleap.ai/mcp",
   "supportUrl": "https://www.gleap.ai",
   "documentationUrl": "https://docs.gleap.ai/documentation/kai-code/coding-agents",
