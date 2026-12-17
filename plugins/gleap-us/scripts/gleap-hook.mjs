@@ -16,7 +16,9 @@
 //
 // `mcp-headers` is the Gleap MCP server's `headersHelper` (.mcp.json): it reads
 // no stdin and prints `{"x-gleap-session-id": "<id>"}` for the session in the
-// project's `.gleap/session.json`, or `{}` (see mcpHeadersFor).
+// project's `.gleap/session.json`, or `{}` (see mcpHeadersFor). Claude Code
+// runs it only when it connects to the server, so a session file written
+// during a run reaches the next connection, not the open one.
 //
 // `.gleap/session.json` only exists for sessions started from Gleap (the agent
 // writes it from the `hook` block of a report_progress
@@ -277,10 +279,14 @@ export const projectDirOf = ({ project, env = process.env, cwd = process.cwd(), 
 };
 
 /**
- * The headers Claude Code sends with every request to the Gleap MCP server
- * (the plugin's `headersHelper`, run when the server connects): the coding
- * session this repository works for, so its writes are booked to the session
- * and checked by Gleap's guard. `{}` (no header, as before) without a session
+ * The headers Claude Code sends with every request of one connection to the
+ * Gleap MCP server (the plugin's `headersHelper`): the coding session this
+ * repository works for, so its writes are booked to the session and checked
+ * by Gleap's guard. Claude Code runs the helper when it connects (at start,
+ * on a reconnect, before retrying a call the server answered 401) and keeps
+ * the result for the whole connection: a session file the agent writes after
+ * its first `report_progress` is not seen until the next connection, so the
+ * agent's own `sessionId` argument carries the session until then. `{}` (no header, as before) without a session
  * file, when it expired, is not a Gleap session, or belongs to the other
  * region (`region`: the plugin's own, from its `--region`). Never the token.
  */
