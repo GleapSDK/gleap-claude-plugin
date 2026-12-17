@@ -1,11 +1,17 @@
 # Gleap
 
-Work your Gleap support queue from Claude Code. This plugin connects Claude to the Gleap MCP server (https://mcp.gleap.ai/mcp) and adds two skills:
+Work your [Gleap](https://www.gleap.ai) support queue from Claude Code. This plugin connects Claude to the Gleap MCP server (https://mcp.gleap.ai/mcp) and adds two skills:
 
 - **triage-inbox**: finds open tickets, ranks them by what costs the most if it waits, and proposes an owner and priority for each. It changes nothing until you pick.
 - **draft-support-reply**: reads a ticket, the customer's history and your help center, and drafts a reply in the customer's language. It shows the draft in the chat and sends it only after you say so.
 
 Sign in with your Gleap account when Claude asks (OAuth). Workspaces hosted in the US region use the US plugin from the Gleap marketplace instead (see below).
+
+## Links
+
+- Website: [gleap.ai](https://www.gleap.ai)
+- Documentation: [Gleap for coding agents](https://docs.gleap.ai/documentation/kai-code/coding-agents)
+- Support: [support@gleap.ai](mailto:support@gleap.ai)
 
 ## What is sent, and when
 
