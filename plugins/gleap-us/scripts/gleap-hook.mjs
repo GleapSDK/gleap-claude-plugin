@@ -285,8 +285,10 @@ export const projectDirOf = ({ project, env = process.env, cwd = process.cwd(), 
  * by Gleap's guard. Claude Code runs the helper when it connects (at start,
  * on a reconnect, before retrying a call the server answered 401) and keeps
  * the result for the whole connection: a session file the agent writes after
- * its first `report_progress` is not seen until the next connection, so the
- * agent's own `sessionId` argument carries the session until then. `{}` (no header, as before) without a session
+ * its first `report_progress` is not seen until the next connection. Until
+ * then the Gleap MCP server keeps the session a call on that connection named
+ * (its `sessionId` argument, or the session a result handed out) and sends it
+ * as this header would. `{}` (no header, as before) without a session
  * file, when it expired, is not a Gleap session, or belongs to the other
  * region (`region`: the plugin's own, from its `--region`). Never the token.
  */
