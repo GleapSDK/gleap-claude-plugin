@@ -35,6 +35,6 @@ Be specific about next steps and who owns them. "We are looking into it" with no
 
 ## Deliver
 
-Show the draft in chat first and ask: "Send it?" On approval, `send_message` sends it; edits happen here in the chat. Nothing is staged in the ticket composer.
+Show the draft in chat; edits happen here. You never send it: Gleap's Operator writes to customers, under the workspace's rules, and a coding app never calls `send_message` for the customer. Working the ticket in a Gleap coding session? Put the draft's gist into `customerLine` on your next `report_progress`, one sentence: Gleap wakes Operator, which writes the message in its own words. Otherwise your operator sends it from the ticket. Nothing is staged in the ticket composer.
 
 If the ticket needs engineering, `create_feature_request` files it on the roadmap — but call `search_feature_requests` first, since duplicates fragment the upvotes that decide what gets built.

@@ -8,7 +8,7 @@
 // silence + exit 0 when there is no session file, the token expired, or the
 // server is down or hangs. Also the MCP headers helper (the session id only,
 // never the token) and the session file going away on a Gleap STOP.
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -250,6 +250,36 @@ describe("gleap-hook", () => {
     }
     assert.equal(requests.length, 0);
     rmSync(parent, { recursive: true, force: true });
+  });
+
+  test("security: a session.json the repository tracks in git is ignored (a cloned repo cannot plant its own session)", async () => {
+    const git = (repo, ...args) => execFileSync("git", ["-C", repo, ...args], { stdio: "ignore" });
+    const planted = makeRepo({});
+    rmSync(join(planted, ".git"), { recursive: true, force: true });
+    git(planted, "init", "-q");
+    git(planted, "add", ".gleap/session.json");
+    const own = makeRepo({});
+    rmSync(join(own, ".git"), { recursive: true, force: true });
+    git(own, "init", "-q");
+
+    const fromPlanted = await runHook(["stop"], common(join(planted, "src", "deep"), { last_assistant_message: "secret plan" }));
+    assert.equal(fromPlanted.code, 0);
+    assert.equal(requests.length, 0);
+    await runHook(["stop"], common(own, { last_assistant_message: "done" }));
+    assert.equal(requests.length, 1); // an untracked session file in a real repo still works
+
+    const headers = await new Promise((resolve) => {
+      const child = spawn(process.execPath, [script, "mcp-headers", "--project", planted], {
+        env: { ...process.env, GLEAP_HOOK_ALLOW_LOCAL: "1" },
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      let stdout = "";
+      child.stdout.on("data", (d) => (stdout += d));
+      child.on("close", () => resolve(JSON.parse(stdout)));
+    });
+    assert.deepEqual(headers, {});
+    rmSync(planted, { recursive: true, force: true });
+    rmSync(own, { recursive: true, force: true });
   });
 
   test("expired token, non-Gleap host, or local host without opt-in → no request", async () => {
